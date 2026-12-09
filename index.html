@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Challenge yourself with quick quizzes in aptitude, programming, and general knowledge.">
+  <title>QuizHub — Learn something new</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="QuizHub home" id="home-link">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span>Quiz<span class="brand-accent">Hub</span></span>
+      </a>
+      <div class="header-actions">
+        <span class="header-note">A little knowledge goes a long way.</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle color theme">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="view active" id="home-view" aria-labelledby="hero-title">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT BRAIN BREAK</span>
+            <h1 id="hero-title">A sharper mind<br>starts with <span class="text-gradient">one question.</span></h1>
+            <p>Pick a topic, trust what you know, and see how far curiosity can take you.</p>
+            <div class="hero-meta">
+              <span><span class="meta-icon">◷</span> 15 minutes</span>
+              <span><span class="meta-icon">✳</span> 10 questions</span>
+              <span><span class="meta-icon">↗</span> Just for you</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="hero-card">
+              <span class="hero-card-spark">✦</span>
+              <span class="hero-card-number">?</span>
+              <span class="hero-card-caption">GOOD THINGS<br>HAPPEN WHEN<br>YOU GET CURIOUS.</span>
+            </div>
+            <span class="float-chip chip-top">✧ &nbsp; Stay curious</span>
+            <span class="float-chip chip-bottom">✦ &nbsp; You’ve got this</span>
+          </div>
+        </div>
+
+        <section class="categories-section" aria-labelledby="category-title">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">CHOOSE YOUR CHALLENGE</span>
+              <h2 id="category-title">What are you in the mood for?</h2>
+            </div>
+            <span class="section-count">03 TOPICS <span aria-hidden="true">↘</span></span>
+          </div>
+          <div class="category-grid">
+            <article class="category-card aptitude-card">
+              <div class="category-top">
+                <span class="category-icon" aria-hidden="true">⌁</span>
+                <span class="category-tag">THINK IT THROUGH</span>
+              </div>
+              <h3>Aptitude</h3>
+              <p>Numbers, patterns, and a little lateral thinking.</p>
+              <div class="category-footer">
+                <span>10 questions <span aria-hidden="true">·</span> 15 min</span>
+                <button class="start-button" type="button" data-category="Aptitude" aria-label="Start Aptitude quiz">Start quiz <span aria-hidden="true">→</span></button>
+              </div>
+            </article>
+            <article class="category-card programming-card">
+              <div class="category-top">
+                <span class="category-icon" aria-hidden="true">&lt;/&gt;</span>
+                <span class="category-tag">CODE YOUR WAY</span>
+              </div>
+              <h3>Programming</h3>
+              <p>Test your foundations in code and computing.</p>
+              <div class="category-footer">
+                <span>10 questions <span aria-hidden="true">·</span> 15 min</span>
+                <button class="start-button" type="button" data-category="Programming" aria-label="Start Programming quiz">Start quiz <span aria-hidden="true">→</span></button>
+              </div>
+            </article>
+            <article class="category-card general-card">
+              <div class="category-top">
+                <span class="category-icon" aria-hidden="true">✳</span>
+                <span class="category-tag">A BIT OF EVERYTHING</span>
+              </div>
+              <h3>General Knowledge</h3>
+              <p>A world of interesting facts, one question at a time.</p>
+              <div class="category-footer">
+                <span>10 questions <span aria-hidden="true">·</span> 15 min</span>
+                <button class="start-button" type="button" data-category="General Knowledge" aria-label="Start General Knowledge quiz">Start quiz <span aria-hidden="true">→</span></button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="view quiz-view" id="quiz-view" aria-labelledby="quiz-title" hidden>
+        <div class="quiz-topline">
+          <button class="back-button" id="back-home" type="button"><span aria-hidden="true">←</span> All topics</button>
+          <div class="quiz-category-label"><span class="live-dot"></span><span id="quiz-category"></span></div>
+          <div class="timer" id="timer" aria-live="polite">
+            <span class="timer-icon" aria-hidden="true">◷</span>
+            <span id="timer-value">15:00</span>
+          </div>
+        </div>
+        <div class="quiz-layout">
+          <section class="question-panel">
+            <div class="progress-label">
+              <span id="question-count">QUESTION 01 <span class="muted-text">/ 10</span></span>
+              <span id="answered-count">0 answered</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="question-content" id="question-content" aria-live="polite"></div>
+            <div class="question-controls">
+              <button class="secondary-button" id="previous-button" type="button">← Previous</button>
+              <span class="keyboard-hint">Choose an answer to continue</span>
+              <button class="primary-button" id="next-button" type="button">Next question <span aria-hidden="true">→</span></button>
+              <button class="primary-button finish-button" id="finish-button" type="button">Finish quiz <span aria-hidden="true">✓</span></button>
+            </div>
+          </section>
+          <aside class="question-nav-panel" aria-label="Question navigation">
+            <div class="nav-panel-heading">
+              <div>
+                <span class="eyebrow">YOUR PROGRESS</span>
+                <h2>Question map</h2>
+              </div>
+              <span class="map-count" id="map-count">01 / 10</span>
+            </div>
+            <p class="nav-instruction">Jump to any question whenever you like.</p>
+            <div class="question-map" id="question-map"></div>
+            <div class="map-legend">
+              <span><i class="legend-dot current-dot"></i> Current</span>
+              <span><i class="legend-dot answered-dot"></i> Answered</span>
+              <span><i class="legend-dot unanswered-dot"></i> To do</span>
+            </div>
+            <div class="nav-tip"><span aria-hidden="true">✦</span><p>Take your time. You can change answers before you finish.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view results-view" id="results-view" aria-labelledby="results-title" hidden>
+        <div class="results-heading">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> QUIZ COMPLETE</span>
+          <h1 id="results-title">Nice work. <span class="text-gradient">Here’s how you did.</span></h1>
+          <p id="results-subtitle"></p>
+        </div>
+        <div class="score-card">
+          <div class="score-main">
+            <span class="score-label">YOUR SCORE</span>
+            <div><span class="score-number" id="score-number">0</span><span class="score-total">/ 10</span></div>
+            <span class="score-percent" id="score-percent">0% correct</span>
+          </div>
+          <div class="score-divider"></div>
+          <div class="score-stat correct-stat"><span class="stat-symbol">✓</span><div><strong id="correct-count">0</strong><span>Correct</span></div></div>
+          <div class="score-stat incorrect-stat"><span class="stat-symbol">×</span><div><strong id="incorrect-count">0</strong><span>Incorrect</span></div></div>
+          <div class="score-stat skipped-stat"><span class="stat-symbol">−</span><div><strong id="skipped-count">0</strong><span>Skipped</span></div></div>
+        </div>
+        <section class="surprise-card" aria-labelledby="surprise-title">
+          <div class="surprise-copy">
+            <span class="eyebrow">A LITTLE EXTRA</span>
+            <h2 id="surprise-title">A surprise, just for you.</h2>
+            <p id="surprise-message">You earned a bonus brain-fact for showing up and giving it a go.</p>
+            <div class="surprise-reveal" id="surprise-reveal" aria-live="polite" hidden>
+              <span class="surprise-label">✦ &nbsp; SURPRISE UNLOCKED</span>
+              <p id="surprise-fact"></p>
+            </div>
+          </div>
+          <button class="primary-button surprise-button" id="surprise-button" type="button">
+            <span aria-hidden="true">✦</span> Open your surprise
+          </button>
+        </section>
+        <div class="review-heading">
+          <div><span class="eyebrow">THE BREAKDOWN</span><h2>Let’s go over the answers</h2></div>
+          <button class="primary-button restart-button" id="restart-button" type="button">Try again <span aria-hidden="true">↻</span></button>
+        </div>
+        <div class="answer-review" id="answer-review"></div>
+        <button class="secondary-button results-home-button" id="results-home" type="button">← Back to all topics</button>
+      </section>
+    </main>
+    <footer class="site-footer"><span>Made for curious minds.</span><span>© <span id="year"></span> QuizHub</span></footer>
+  </div>
+
+  <div class="dialog-backdrop" id="confirm-dialog" hidden>
+    <section class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <span class="confirm-icon" aria-hidden="true">✦</span>
+      <h2 id="dialog-title">Finish this quiz?</h2>
+      <p id="dialog-message">You still have unanswered questions. Your current answers will be scored.</p>
+      <div class="dialog-actions">
+        <button class="secondary-button" id="keep-going" type="button">Keep going</button>
+        <button class="primary-button" id="confirm-finish" type="button">See my results <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
